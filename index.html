@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <title>Sistema de Veículos</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      margin-top: 50px;
+    }
+
+    #saida {
+      margin-top: 20px;
+      font-size: 16px;
+    }
+
+    .item {
+      margin-bottom: 10px;
+    }
+
+    button {
+      padding: 10px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+
+<body>
+
+  <h1>Sistema de Veículos</h1>
+
+  <button onclick="executar()">Mostrar veículos</button>
+
+  <div id="saida"></div>
+
+  <script>
+    const saida = document.getElementById("saida");
+
+    const logOriginal = console.log;
+
+    console.log = function(mensagem) {
+      const div = document.createElement("div");
+      div.classList.add("item");
+      div.textContent = mensagem;
+
+      saida.appendChild(div);
+
+      logOriginal.apply(console, arguments);
+    };
+  </script>
+
+  <script src="script.js"></script>
+
+  <script>
+    function executar() {
+      saida.innerHTML = ""; 
+
+      minhaMoto.mostrarDadosDoVeiculo();
+      meuCarro.mostrarDadosDoVeiculo();
+    }
+  </script>
+
+</body>
+</html>
